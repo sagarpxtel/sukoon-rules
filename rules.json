@@ -1,0 +1,222 @@
+{
+  "version": 4,
+  "minAppVersion": "1.0.0",
+  "updatedAt": "2026-07-10",
+  "sites": {
+    "instagram": {
+      "name": "Instagram",
+      "startUrl": "https://www.instagram.com/",
+      "logoutUrl": "https://www.instagram.com/accounts/logout/",
+      "userAgent": {
+        "ios": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+        "android": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+      },
+      "allowedHosts": [
+        "instagram.com",
+        "cdninstagram.com",
+        "facebook.com",
+        "fbcdn.net",
+        "meta.com"
+      ],
+      "rules": [
+        {
+          "id": "ig-stories",
+          "kind": "css",
+          "toggleKey": "hideStories",
+          "defaultOn": true,
+          "label": "Hide stories tray",
+          "description": "Remove the row of stories at the top of the feed.",
+          "selectors": [
+            "div[data-pagelet=\"story_tray\"]",
+            "main [aria-label=\"Stories\"]",
+            "main ul li button div[role=\"button\"] canvas"
+          ]
+        },
+        {
+          "id": "ig-reels-nav",
+          "kind": "navBlock",
+          "toggleKey": "blockReels",
+          "defaultOn": true,
+          "locked": true,
+          "label": "Block Reels",
+          "description": "Reels stay off inside Sukoon — the tab is removed and the feed can't open.",
+          "patterns": ["^https://www\\.instagram\\.com/reels(/.*)?$"]
+        },
+        {
+          "id": "ig-reels-links",
+          "kind": "css",
+          "toggleKey": "blockReels",
+          "defaultOn": true,
+          "locked": true,
+          "selectors": [
+            "a[href=\"/reels/\"]",
+            "div:has(> a[href=\"/reels/\"])",
+            "svg[aria-label=\"Reels\"]"
+          ]
+        },
+        {
+          "id": "ig-explore-nav",
+          "kind": "navBlock",
+          "toggleKey": "blockExplore",
+          "defaultOn": true,
+          "locked": true,
+          "label": "Block Explore grid",
+          "description": "The Explore grid stays off inside Sukoon. Search still works.",
+          "patterns": ["^https://www\\.instagram\\.com/explore/?(\\?.*)?$"]
+        },
+        {
+          "id": "ig-explore-grid-css",
+          "kind": "css",
+          "toggleKey": "blockExplore",
+          "defaultOn": true,
+          "locked": true,
+          "selectors": ["a[href=\"/explore/\"] svg", "main a[href^=\"/explore/\"][href$=\"/grid/\"]"]
+        },
+        {
+          "id": "ig-suggestions",
+          "kind": "css",
+          "selectors": [
+            "[aria-label=\"Suggested for you\"]",
+            "div:has(> div > a[href^=\"/explore/people\"])",
+            "main a[href^=\"/explore/people\"]"
+          ]
+        },
+        {
+          "id": "ig-comments",
+          "kind": "css",
+          "toggleKey": "hideComments",
+          "defaultOn": false,
+          "label": "Hide comments",
+          "description": "Hide comment threads under posts.",
+          "selectors": ["article div > ul ul", "section + div ul ul"]
+        },
+        {
+          "id": "ig-like-counts",
+          "kind": "css",
+          "toggleKey": "hideLikeCounts",
+          "defaultOn": false,
+          "label": "Hide like counts",
+          "description": "Hide how many likes and views posts have.",
+          "selectors": ["a[href$=\"/liked_by/\"]", "section span a[href*=\"liked_by\"]"]
+        }
+      ]
+    },
+    "youtube": {
+      "name": "YouTube",
+      "startUrl": "https://m.youtube.com/",
+      "logoutUrl": "https://m.youtube.com/logout",
+      "userAgent": {
+        "ios": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+        "android": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+      },
+      "allowedHosts": [
+        "youtube.com",
+        "youtube-nocookie.com",
+        "google.com",
+        "accounts.youtube.com",
+        "googleusercontent.com",
+        "googlevideo.com",
+        "gstatic.com",
+        "ytimg.com"
+      ],
+      "rules": [
+        {
+          "id": "yt-shorts-rewrite",
+          "kind": "navRewrite",
+          "toggleKey": "blockShorts",
+          "defaultOn": true,
+          "locked": true,
+          "label": "No Shorts",
+          "description": "Shorts stay off inside Sukoon — links open in the normal player and Shorts are hidden everywhere.",
+          "match": "^https://m\\.youtube\\.com/shorts/([A-Za-z0-9_-]{5,})(?:[/?].*)?$",
+          "rewriteTo": "https://m.youtube.com/watch?v=$1"
+        },
+        {
+          "id": "yt-shorts-css",
+          "kind": "css",
+          "toggleKey": "blockShorts",
+          "defaultOn": true,
+          "locked": true,
+          "selectors": [
+            "ytm-reel-shelf-renderer",
+            "ytm-rich-section-renderer:has(ytm-reel-shelf-renderer)",
+            "ytm-pivot-bar-item-renderer:has(a[href^=\"/shorts\"])",
+            "ytm-pivot-bar-item-renderer:has(.pivot-shorts)",
+            "a[href^=\"/shorts\"]"
+          ]
+        },
+        {
+          "id": "yt-hide-thumbnails",
+          "kind": "css",
+          "toggleKey": "hideThumbnails",
+          "defaultOn": false,
+          "label": "Hide thumbnails",
+          "description": "Show search results and subscriptions as plain text, without clickbait images.",
+          "selectors": [
+            "ytm-thumbnail-cover",
+            ".video-thumbnail-container-modern",
+            "a.media-item-thumbnail-container",
+            "ytm-media-item .thumbnail-container"
+          ]
+        },
+        {
+          "id": "yt-grayscale",
+          "kind": "css",
+          "toggleKey": "grayscale",
+          "defaultOn": false,
+          "label": "Black & white",
+          "description": "Drain the color from YouTube so nothing pulls at your attention.",
+          "selectors": ["html"],
+          "css": "filter: grayscale(1) !important;"
+        },
+        {
+          "id": "yt-related",
+          "kind": "css",
+          "toggleKey": "hideRelated",
+          "defaultOn": true,
+          "locked": true,
+          "label": "Hide related videos",
+          "description": "The 'up next' rabbit hole under the player stays closed inside Sukoon.",
+          "selectors": [
+            "ytm-item-section-renderer[section-identifier=\"related-items\"]",
+            "ytm-watch ytm-video-with-context-renderer",
+            "#related"
+          ]
+        },
+        {
+          "id": "yt-comments",
+          "kind": "css",
+          "toggleKey": "hideComments",
+          "defaultOn": true,
+          "label": "Hide comments",
+          "description": "Hide the comment section under videos.",
+          "selectors": [
+            "ytm-comment-section-renderer",
+            "ytm-item-section-renderer[section-identifier=\"comments-entry-point\"]",
+            "ytm-comments-entry-point-header-renderer",
+            "ytm-comments-simplebox-renderer"
+          ]
+        },
+        {
+          "id": "yt-autoplay-off",
+          "kind": "snippet",
+          "toggleKey": "autoplayOff",
+          "defaultOn": true,
+          "label": "Autoplay off",
+          "description": "Keep 'up next' autoplay switched off.",
+          "snippet": "ytAutoplayOff"
+        },
+        {
+          "id": "yt-endscreen",
+          "kind": "css",
+          "selectors": [
+            ".ytp-endscreen-content",
+            ".ytp-ce-element",
+            ".videowall-endscreen",
+            "ytm-autonav-endscreen-video-renderer"
+          ]
+        }
+      ]
+    }
+  }
+}
